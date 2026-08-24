@@ -1,8 +1,16 @@
 # AWS Three-Tier Web Application Architecture
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success?style=for-the-badge&logo=github)](https://mheerspink75.github.io/AWS-Three-Tier-Web-Application-Architecture-SPA/)
+
 [![AWS Well-Architected](https://img.shields.io/badge/AWS-Well--Architected-orange?logo=amazon-aws)](https://aws.amazon.com/architecture/well-architected/)
-[![Architecture](https://img.shields.io/badge/Tier-3--Tier%20Multi--AZ-blue)](https://aws.amazon.com/vpc/)
+[![React 18](https://img.shields.io/badge/React-18.3-61dafb?logo=react)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.0-646cff?logo=vite)](https://vitejs.dev/)
+[![Tier](https://img.shields.io/badge/Tier-3--Tier%20Multi--AZ-blue)](https://aws.amazon.com/vpc/)
 [![Database](https://img.shields.io/badge/Database-RDS%20MySQL%20Multi--AZ-green?logo=mysql)](https://aws.amazon.com/rds/)
+
+> **Live Interactive Application**: [https://mheerspink75.github.io/AWS-Three-Tier-Web-Application-Architecture-SPA/](https://mheerspink75.github.io/AWS-Three-Tier-Web-Application-Architecture-SPA/)
+
+---
 
 ## Project Overview
 
@@ -10,7 +18,7 @@ This repository presents an enterprise reference architecture for a highly avail
 
 The solution is built strictly according to the **AWS Well-Architected Framework**, incorporating multi-Availability Zone redundancy, automated horizontal scaling, zero-trust network segmentation, least-privilege identity access, and continuous observability.
 
-An interactive Single Page React Application (SPA) is built with **Vite**, **React**, **Lucide Icons**, and a modern AWS-themed design system.
+An interactive Single Page React Application (SPA) is built with **Vite**, **React 18**, **Lucide Icons**, and a modern AWS-themed design system.
 
 ---
 
@@ -234,11 +242,15 @@ sequenceDiagram
 ---
 
 ## Project File Structure
+
 ```text
 Capstone Project/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml         # Automated GitHub Actions build & deployment workflow
 ├── index.html                 # HTML5 entry point for Vite SPA
-├── package.json               # React dependencies, scripts (dev, build, preview)
-├── vite.config.js             # Vite configuration with React plugin
+├── package.json               # React dependencies, scripts (dev, build, preview, deploy)
+├── vite.config.js             # Vite configuration with React plugin and base path
 ├── src/
 │   ├── main.jsx               # React DOM root entry point
 │   ├── App.jsx                # Application root with shared state & scrollspy
@@ -261,7 +273,7 @@ Capstone Project/
 
 ---
 
-## Running the React Application Locally
+## Running Locally & Deployment Guide
 
 ### Prerequisites
 - Node.js (v18+) & npm
@@ -271,7 +283,7 @@ Capstone Project/
 # Install dependencies
 npm install
 
-# Start local development server (with hot reload)
+# Start local development server with hot reload
 npm run dev
 ```
 
@@ -284,22 +296,19 @@ npm run build
 npm run preview
 ```
 
-### Deploy to GitHub Pages (`gh-pages`)
+### Deploying to GitHub Pages
+
+#### Option A: Automated via GitHub Actions (Recommended)
+1. Push this repository to GitHub (`git add .`, `git commit -m "Update React SPA"`, `git push origin main`).
+2. Go to repository **Settings** > **Pages**.
+3. Under **Build and deployment** > **Source**, select **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` will automatically build and publish the site.
+
+#### Option B: Manual Deploy via `gh-pages`
 ```bash
-# 1. Initialize git (if not already done)
-git init
-git add .
-git commit -m "Initial commit of AWS 3-Tier React SPA"
-
-# 2. Link your GitHub repository
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git branch -M main
-git push -u origin main
-
-# 3. Deploy to GitHub Pages with a single command
 npm run deploy
 ```
-*After running `npm run deploy`, go to your GitHub repository's **Settings** > **Pages** and verify the Source is set to the **`gh-pages`** branch (under `/root`). Your site will be live at `https://<your-username>.github.io/<your-repo-name>/`!*
+*In GitHub repository **Settings** > **Pages**, ensure the Source is set to **Deploy from a branch** with branch **`gh-pages`** (Folder: `/root`).*
 
 ---
 
