@@ -3,13 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "homepage": "https://mheerspink75.github.io/AWS-Three-Tier-Web-Application-Architecture-SPA/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
-    "homepage": "https://mheerspink75.github.io/AWS-Three-Tier-Web-Application-Architecture-SPA/"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "lucide-react": "^1.16.0",
